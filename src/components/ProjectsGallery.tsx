@@ -1,43 +1,27 @@
-import {  useRef, } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import ProjectDetails from './ProjectDetails';
-import { projectsDatas } from '../lib/ProjectDatas';
-
-
+import { projects } from '../lib/projects';
 
 const ProjectsGallery = () => {
-  const targetRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-  });
-
-  // Mapping the vertical scroll to horizontal movement
-  // "-80%" depends on how many projects you have. 
-  // With 5 projects, you'll want to move roughly -80% to see the last one.
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-80%"]);
-
   return (
-    <section ref={targetRef} className="relative h-[500vh] bg-slate-950">
-      {/* 1. The Sticky Wrapper: This stays visible for the whole 500vh scroll */}
-      <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+    <section id="projects" className="relative border-b border-line bg-background py-section">
+      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
+        <header className="mb-12">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
+            Selected Work
+          </p>
+          <h2 className="mt-3 font-display text-display text-foreground">
+            Projects
+          </h2>
+        </header>
 
-        {/* 2. The Moving Track */}
-        <motion.div
-          style={{ x }}
-          className="flex gap-12 px-[10vw]" // Large gap between projects
-        >
-          {projectsDatas.map((item, index) => (
-            // We wrap your ProjectDetails in a fixed-width container
-            <div key={`${item.title}-${index}`} className="w-[85vw] md:w-[70vw] shrink-0">
-              <ProjectDetails {...item} index={index} />
-            </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectDetails key={project.id} {...project} />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 };
 
-export default ProjectsGallery
-
-
+export default ProjectsGallery;
