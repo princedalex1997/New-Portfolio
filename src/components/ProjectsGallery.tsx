@@ -3,13 +3,13 @@ import { projects } from '../lib/projects';
 
 const ProjectsGallery = () => {
   return (
-    <section id="projects" className="relative w-full bg-slate-950 px-6 py-24 md:px-12 lg:px-20">
-      <div className="mx-auto max-w-7xl">
+    <section id="projects" className="relative border-b border-line bg-background py-section">
+      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
         <header className="mb-12">
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-cyan-400">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
             Selected Work
-          </span>
-          <h2 className="mt-3 text-4xl font-bold tracking-tight text-white md:text-5xl">
+          </p>
+          <h2 className="mt-3 font-display text-display text-foreground">
             Projects
           </h2>
         </header>

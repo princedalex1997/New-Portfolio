@@ -1,23 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import Lenis from 'lenis';
 import Hero from './components/Hero';
 import ProjectsGallery from './components/ProjectsGallery';
 import TechCloud from './components/TechCloud';
 import Contact from './components/Contact';
 import About from './components/About';
-import Skills from './components/Skills.jsx';
-import Flexiapps from './components/Flexiapps.jsx';
-import Connections from './components/Connections.jsx';
-import { useInView } from 'framer-motion';
-
-
+import Skills from './components/Skills';
+import Flexiapps from './components/Flexiapps';
+import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 
 function App() {
-
-  const ref = useRef(null);
-  const isInView = useInView(ref, { amount: 0.5 });
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
+    if (reducedMotion) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -58,25 +55,21 @@ function App() {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       lenis.destroy();
     };
-  }, []);
+  }, [reducedMotion]);
 
   return (
-    <main className="relative bg-slate-950 w-full  selection:bg-primary/30 font-['Krona_One',sans-serif]">
-      {/* <main className="relative bg-yellow-400 w-full min-h-screen selection:bg-primary/30"> */}
-      <section ref={ref}>
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <main id="main" className="relative min-h-screen w-full bg-background text-foreground">
         <Hero />
-      </section>
-      {!isInView && (
-        <Connections />
-      )}
-
-      <About />
-      <Skills />
-      <Flexiapps />
-      <TechCloud />
-      <ProjectsGallery />
-      <Contact />
-    </main>
+        <ProjectsGallery />
+        <About />
+        <Skills />
+        <Flexiapps />
+        <TechCloud />
+        <Contact />
+      </main>
+    </>
   );
 }
 

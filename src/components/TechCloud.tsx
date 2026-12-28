@@ -13,24 +13,26 @@ export default function TechCloud() {
   const active = inView && pageVisible && !reducedMotion;
 
   return (
-    <section className="w-full h-[80vh] py-20 relative flex flex-col items-center">
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 z-10 text-center pointer-events-none">
-        <h2 className="text-4xl md:text-5xl font-bold text-white">Tech Arsenal</h2>
-        <p className="text-gray-400 mt-4">Tools I use to build digital experiences</p>
-      </div>
+    <section id="tech" className="border-b border-line bg-surface/30 py-section">
+      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
+        <header className="text-center">
+          <h2 className="font-display text-display text-foreground">Tech Arsenal</h2>
+          <p className="mt-4 text-muted">Tools I use to build digital experiences</p>
+        </header>
 
-      <ul className="sr-only">
-        {TECH_CLOUD_SKILLS.map((skill) => (
-          <li key={skill}>{skill}</li>
-        ))}
-      </ul>
+        <ul className="sr-only">
+          {TECH_CLOUD_SKILLS.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
 
-      <div ref={ref} className="w-full h-full">
-        {seen && (
-          <Suspense fallback={<div className="h-full w-full" aria-hidden="true" />}>
-            <TechCloudScene active={active} reducedMotion={reducedMotion} />
-          </Suspense>
-        )}
+        <div ref={ref} className="relative mt-8 h-[420px] w-full md:h-[520px]">
+          {seen && (
+            <Suspense fallback={<div className="h-full w-full" aria-hidden="true" />}>
+              <TechCloudScene active={active} reducedMotion={reducedMotion} />
+            </Suspense>
+          )}
+        </div>
       </div>
     </section>
   );
