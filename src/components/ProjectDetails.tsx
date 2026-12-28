@@ -105,3 +105,4 @@ const ProjectDetails = memo(({
 ProjectDetails.displayName = "ProjectDetails";
 
 export default ProjectDetails;
+
