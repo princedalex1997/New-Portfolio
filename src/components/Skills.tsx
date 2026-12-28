@@ -13,8 +13,14 @@ import MY from "../assets/ic/mysql-icon.png"
 import MG from "../assets/ic/mongodb-icon.png"
 import PY from "../assets/ic/python-programming-language-icon.png"
 
-const Skills = () => {
-  const frontend = [
+type Tech = {
+  name: string;
+  logo: string;
+  brandColor: string;
+  skillLevel: string;
+};
+
+const frontend: Tech[] = [
   { name: 'JavaScript', logo: JS, brandColor: 'from-yellow-400 to-orange-500', skillLevel: 'Advanced' },
   { name: 'TypeScript', logo: TS, brandColor: 'from-blue-400 to-blue-600', skillLevel: 'Advanced' },
   { name: 'React', logo: RE, brandColor: 'from-cyan-300 to-blue-500', skillLevel: 'Advanced' },
@@ -25,25 +31,19 @@ const Skills = () => {
   { name: 'Material UI', logo: MT, brandColor: 'from-pink-400 to-rose-600', skillLevel: 'Advanced' },
 ];
 
-const backend = [
+const backend: Tech[] = [
   { name: 'Node.js', logo: ND, brandColor: 'from-green-400 to-emerald-600', skillLevel: 'Intermediate' },
   { name: 'Express.js', logo: EX, brandColor: 'from-gray-300 to-slate-500', skillLevel: 'Intermediate' },
   { name: 'Python', logo: PY, brandColor: 'from-slate-100 to-slate-500', skillLevel: 'Beginner' },
 ];
 
-const database = [
+const database: Tech[] = [
   { name: 'MongoDB', logo: MG, brandColor: 'from-green-500 to-emerald-700', skillLevel: 'Intermediate' },
   { name: 'MySQL', logo: MY, brandColor: 'from-blue-400 to-cyan-600', skillLevel: 'Intermediate' },
 ];
-type LIST = {
-  name: string;
-  logo: string;
-  brandColor: string;
-  skillLevel: string;
-};
 
 type TechItemProps = {
-  tech: LIST;
+  tech: Tech;
   delay: number;
 };
 
@@ -76,24 +76,25 @@ const TechItem = ({ tech, delay }: TechItemProps) => (
     </motion.div>
   );
 
-  const SectionTitle = ({ title="Hai" }) => (
-    <div className="w-full md:w-1/4 mb-8 md:mb-0">
-      <motion.div 
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        className="sticky top-24"
-      >
-        <h2 className="text-6xl md:text-8xl font-black text-white/5 uppercase tracking-tighter leading-none select-none">
-          {title}
-        </h2>
-        <h3 className="text-2xl font-bold text-white -mt-8 md:-mt-12 ml-2 flex items-center gap-3">
-          <div className="w-8 h-px bg-blue-500" /> {title}
-        </h3>
-      </motion.div>
-    </div>
-  );
+const SectionTitle = ({ title = "Hai" }: { title?: string }) => (
+  <div className="w-full md:w-1/4 mb-8 md:mb-0">
+    <motion.div 
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      className="sticky top-24"
+    >
+      <h2 className="text-6xl md:text-8xl font-black text-white/5 uppercase tracking-tighter leading-none select-none">
+        {title}
+      </h2>
+      <h3 className="text-2xl font-bold text-white -mt-8 md:-mt-12 ml-2 flex items-center gap-3">
+        <div className="w-8 h-px bg-blue-500" /> {title}
+      </h3>
+    </motion.div>
+  </div>
+);
 
+const Skills = () => {
   return (
     <div className=" min-h-screen px-6 md:px-12 lg:px-24 py-24 overflow-hidden">
       
@@ -114,12 +115,7 @@ const TechItem = ({ tech, delay }: TechItemProps) => (
           <span className="font-mono text-blue-500 text-sm tracking-[0.4em] uppercase">Architecture & Tools</span>
           <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase leading-none">
             Tech
-             {/* <TypingEffect text="Tech" /> */}
-             <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-cyan-500">Arsenal
-               {/* <TypingEffect text="Tech" /> */}
-             </span>
-           
-
+             <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-cyan-500">Arsenal</span>
           </h1>
         </motion.div>
       </header>
@@ -132,7 +128,7 @@ const TechItem = ({ tech, delay }: TechItemProps) => (
           <SectionTitle title="Frontend" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1">
             {frontend.map((tech, idx) => (
-              <TechItem key={idx} tech={tech} delay={idx * 0.05} />
+              <TechItem key={tech.name} tech={tech} delay={idx * 0.05} />
             ))}
           </div>
         </section>
@@ -142,7 +138,7 @@ const TechItem = ({ tech, delay }: TechItemProps) => (
           <SectionTitle title="Backend" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1">
             {backend.map((tech, idx) => (
-              <TechItem key={idx} tech={tech} delay={idx * 0.05} />
+              <TechItem key={tech.name} tech={tech} delay={idx * 0.05} />
             ))}
           </div>
         </section>
@@ -152,22 +148,12 @@ const TechItem = ({ tech, delay }: TechItemProps) => (
           <SectionTitle title="Database" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1">
             {database.map((tech, idx) => (
-              <TechItem key={idx} tech={tech} delay={idx * 0.05} />
+              <TechItem key={tech.name} tech={tech} delay={idx * 0.05} />
             ))}
           </div>
         </section>
 
       </div>
-
-      {/* Footer Branding */}
-      {/* <motion.div 
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        className="mt-40 pt-10 border-t border-white/5 flex justify-between items-center opacity-40 grayscale"
-      >
-        <span className="font-mono text-[10px] tracking-widest uppercase text-white">Fullstack Frontend Engineer // 2026</span>
-        <span className="font-mono text-[10px] tracking-widest uppercase text-white">Bangalore, IN</span>
-      </motion.div> */}
     </div>
   );
 };

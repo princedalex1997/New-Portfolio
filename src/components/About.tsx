@@ -82,8 +82,8 @@ export default function About() {
 
           <div ref={containerRef} className="max-w-5xl mx-auto px-6 py-20 bg-slate-950/50 rounded-[40px] border border-white/5 backdrop-blur-xl">
             <ul className="space-y-6 md:space-y-2 list-none">
-              {professionalHighlights.map((point, index) => (
-                <li key={index} className="relative pl-8">
+              {professionalHighlights.map((point) => (
+                <li key={point} className="relative pl-8">
                   {/* Hardware-style Bullet Point Decorator */}
                   <span className="absolute left-0 top-3 w-2 h-2 bg-blue-500 rounded-full shadow-[0_0_10px_#3b82f6]" />
 

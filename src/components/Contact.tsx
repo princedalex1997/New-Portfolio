@@ -1,5 +1,6 @@
 import { Code, Briefcase, Download, Mail } from 'lucide-react';
 import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
 
 const resumeLink = "https://drive.google.com/file/d/1R42-GfQFv15UFB854U65hEVySqryX3xZ/view?usp=sharing"
@@ -13,7 +14,7 @@ export default function Contact() {
     message: ""
   })
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
 
     setForm((prev) => ({
@@ -22,7 +23,7 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmitForm = async (e: any) => {
+  const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
 

@@ -53,9 +53,9 @@ const ProjectDetails = memo(({
 
           {/* Tech Badges */}
           <div className="flex flex-wrap gap-1.5">
-            {tech.map((t, idx) => (
+            {tech.map((t) => (
               <span
-                key={idx}
+                key={t}
                 className="rounded-md border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-medium tracking-wide text-cyan-300"
               >
                 {t}

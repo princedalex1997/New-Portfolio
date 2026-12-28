@@ -184,7 +184,7 @@ const stats = useMemo<Stat[]>(() => [
         {/* Right Side: Stats */}
         <div className="hidden lg:flex flex-col items-end justify-center gap-16 text-right">
           {stats.map((stat, index) => (
-            <StatItem key={`stat-${index}`} stat={stat} index={index} />
+            <StatItem key={stat.label} stat={stat} index={index} />
           ))}
         </div>
 

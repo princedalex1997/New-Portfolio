@@ -71,7 +71,7 @@ const Connections = () => {
 
                     return (
                         <motion.a
-                            key={index}
+                            key={link.name}
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"

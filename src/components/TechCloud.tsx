@@ -1,4 +1,4 @@
-import { useRef, useMemo, useState, useEffect } from 'react';
+import { useRef, useMemo, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Text, TrackballControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -9,7 +9,7 @@ const skills = [
 ];
 
 function Cloud({ count = 8, radius = 4 }) {
-  const group = useRef<any>(null);
+  const group = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
 
   const words = useMemo(() => {
@@ -30,7 +30,7 @@ function Cloud({ count = 8, radius = 4 }) {
         }
     }
     return temp;
-  }, [count, radius, skills]);
+  }, [count, radius]);
 
   useFrame((_, delta) => {
     if (group.current) {
@@ -63,9 +63,6 @@ function Cloud({ count = 8, radius = 4 }) {
 }
 
 export default function TechCloud() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
   return (
     <section className="w-full h-[80vh] py-20 relative flex flex-col items-center">
       <div className="absolute top-10 left-1/2 -translate-x-1/2 z-10 text-center pointer-events-none">
@@ -74,14 +71,12 @@ export default function TechCloud() {
       </div>
       
       <div className="w-full h-full cursor-grab active:cursor-grabbing">
-        {mounted && (
-            <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
-            <fog attach="fog" args={['#030712', 0, 20]} />
-            <ambientLight intensity={1} />
-            <Cloud count={4} radius={4} />
-            <TrackballControls noPan noZoom />
-            </Canvas>
-        )}
+        <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+          <fog attach="fog" args={['#030712', 0, 20]} />
+          <ambientLight intensity={1} />
+          <Cloud count={4} radius={4} />
+          <TrackballControls noPan noZoom />
+        </Canvas>
       </div>
     </section>
   );
