@@ -10,7 +10,7 @@ const Flexiapps = () => {
             My Experience
           </p>
           <h2 className="mt-3 font-display text-2xl leading-snug text-foreground md:text-3xl">
-            Flexiapps Solution Private Limited (3+years)
+            Flexiapps Solution Private Limited (4+years)
           </h2>
         </header>
 

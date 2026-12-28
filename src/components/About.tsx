@@ -11,7 +11,7 @@ const images = [
 ];
 
 const professionalHighlights = [
-  "Frontend Expertise — Over 3+ years of hands-on experience architecting scalable, high-performance web applications and PWAs 🚀 ",
+  "Frontend Expertise — Over 4+ years of hands-on experience architecting scalable, high-performance web applications and PWAs 🚀 ",
   "Modern Stack Specialist — Deep mastery of React.js ⚛️, Next.js ▲, and advanced frontend architectures for enterprise-grade SPAs.",
   "Design & Motion — Expert in Tailwind CSS 💨 and Framer Motion 🎞️ to deliver pixel-perfect, highly interactive responsive interfaces.",
   "Performance Engineering — Dedicated focus on Core Web Vitals 📈, performance optimization ⚡, and strict accessibility standards ♿.",

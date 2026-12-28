@@ -7,7 +7,7 @@ import { RESUME_LINK, SOCIAL_LINKS } from "../lib/links";
 const roles = ["React Developer", "Frontend Developer", "MERN Stack Developer"];
 
 const stats = [
-  { number: 3, suffix: "+", label: "Years of Experience" },
+  { number: 4, suffix: "+", label: "Years of Experience" },
   { number: 7, suffix: "+", label: "Completed Projects" },
   { number: 10, suffix: "K+", label: "Hours Worked" },
 ];
@@ -23,7 +23,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden border-b border-line">
       <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true" />
-      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 py-24 md:px-12 lg:px-20">
+      <div className="relative mx-auto flex min-h-svh max-w-7xl flex-col justify-center px-6 py-24 md:px-12 lg:px-20">
         <p
           className="hero-reveal font-mono text-xs uppercase tracking-[0.3em] text-accent"
           style={revealStyle(0)}
