@@ -274,6 +274,15 @@ const useCanvasCursor = () => {
       ctx.running = false;
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        ctx.running = false;
+      } else if (!ctx.running) {
+        ctx.running = true;
+        render();
+      }
+    };
+
     ctx.running = true;
     ctx.frame = 1;
 
@@ -304,8 +313,18 @@ const useCanvasCursor = () => {
       handleBlur
     );
 
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
     return () => {
       ctx.running = false;
+
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
 
       document.removeEventListener(
         "mousemove",

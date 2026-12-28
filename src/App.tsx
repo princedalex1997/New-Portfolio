@@ -27,13 +27,35 @@ function App() {
       wheelMultiplier: 1,
     });
 
+    let rafId = 0;
+
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+
+    function start() {
+      if (!rafId) rafId = requestAnimationFrame(raf);
+    }
+
+    function stop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function handleVisibilityChange() {
+      if (document.hidden) stop();
+      else start();
+    }
+
+    start();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
+      stop();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       lenis.destroy();
     };
   }, []);

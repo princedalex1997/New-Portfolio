@@ -1,7 +1,5 @@
 import { motion  } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { Canvas } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
 import { memo, useMemo } from "react";
 import AnimatedCounter, { LettersPullUp } from "./UI/TextAnimation";
 import type { Variants } from "framer-motion";
@@ -110,28 +108,6 @@ const StatItem = memo(({ stat, index }: StatItemProps) => (
 
 StatItem.displayName = "StatItem";
 
-// Memoized Canvas component
-const BackgroundCanvas = memo(() => (
-  <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
-    <Canvas
-      camera={{ position: [0, 0, 8] }}
-      gl={{
-        antialias: true,
-        powerPreference: 'high-performance',
-        alpha: true,
-        stencil: false,
-      }}
-      dpr={[1, 1.5]}
-      frameloop="demand"  // Only render when needed
-    >
-      <ambientLight intensity={0.5} />
-      <Environment preset="city" blur={0.6} />
-    </Canvas>
-  </div>
-));
-
-BackgroundCanvas.displayName = "BackgroundCanvas";
-
 // Main Hero component
 const Hero = memo(() => {
 const stats = useMemo<Stat[]>(() => [
@@ -142,9 +118,6 @@ const stats = useMemo<Stat[]>(() => [
 
   return (
     <section className="w-full min-h-screen flex items-center justify-center overflow-hidden font-sans">
-
-      {/* Background Layer: Three.js Canvas */}
-      <BackgroundCanvas />
 
       {/* Content Layer */}
       <div className="z-10 container mx-auto px-6 md:px-12 lg:px-20 grid lg:grid-cols-2 gap-12 items-center">

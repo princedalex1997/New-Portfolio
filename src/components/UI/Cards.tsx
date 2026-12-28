@@ -9,6 +9,8 @@ type CardsProps = {
   title: string;
   description: string;
   src: string;
+  width?: number;
+  height?: number;
   color: string;
   accent: string;
   progress: MotionValue<number>;
@@ -21,6 +23,8 @@ const Cards = ({
   title,
   description,
   src,
+  width,
+  height,
   color,
   progress,
   range = [0, 1],
@@ -102,7 +106,9 @@ const Cards = ({
                             <img
                                 src={src}
                                 alt={title}
-                                // 5. CSS HINT: Rendering hints for the browser
+                                width={width}
+                                height={height}
+                                decoding="async"
                                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                                 loading="lazy"
                             />

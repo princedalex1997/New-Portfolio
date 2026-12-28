@@ -63,7 +63,7 @@ const TechItem = ({ tech, delay }: TechItemProps) => (
       {tech?.logo && 
       <div className={`w-12 h-12 rounded-xl  flex  justify-center items-center text-xs font-black text-slate-950 shadow-lg`}>
        
-       <img src={tech?.logo} loading='lazy' alt={tech.name} className='rounded-xl' /> 
+       <img src={tech?.logo} width={32} height={32} loading='lazy' decoding='async' alt={`${tech.name} logo`} className='h-8 w-8 rounded-xl' /> 
       </div>
 }
       <div className="flex flex-col">

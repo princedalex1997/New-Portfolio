@@ -9,6 +9,8 @@ const ProjectDetails = memo(({
   tech,
   githubLink,
   img,
+  width,
+  height,
 }: Project) => {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60 transition-colors duration-200 hover:border-cyan-400/50">
@@ -17,6 +19,8 @@ const ProjectDetails = memo(({
         <img
           src={img}
           alt={`${title} screenshot`}
+          width={width}
+          height={height}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"

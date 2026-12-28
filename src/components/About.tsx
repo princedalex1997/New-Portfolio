@@ -61,13 +61,13 @@ export default function About() {
         className="relative w-full max-w-5xl px-6 z-10 flex flex-col items-center"
       >
         {/* Floating Images with refined coordinates to avoid text overlap */}
-        <motion.img src={a4} variants={imageVariants} className={imgStyle}
+        <motion.img src={a4} alt="" aria-hidden="true" width={512} height={305} loading="lazy" decoding="async" variants={imageVariants} className={imgStyle}
           custom={{ top: "-15%", left: "-10%", xPos: "0%", yPos: "0%", rotate: -12 }} />
-        <motion.img src={a3} variants={imageVariants} className={imgStyle}
+        <motion.img src={a3} alt="" aria-hidden="true" width={512} height={363} loading="lazy" decoding="async" variants={imageVariants} className={imgStyle}
           custom={{ top: "-20%", left: "110%", xPos: "-100%", yPos: "0%", rotate: 8 }} />
-        <motion.img src={a1} variants={imageVariants} className={imgStyle}
+        <motion.img src={a1} alt="" aria-hidden="true" width={512} height={472} loading="lazy" decoding="async" variants={imageVariants} className={imgStyle}
           custom={{ top: "105%", left: "-12%", xPos: "0%", yPos: "-100%", rotate: -6 }} />
-        <motion.img src={a2} variants={imageVariants} className={imgStyle}
+        <motion.img src={a2} alt="" aria-hidden="true" width={512} height={337} loading="lazy" decoding="async" variants={imageVariants} className={imgStyle}
           custom={{ top: "110%", left: "115%", xPos: "-100%", yPos: "-100%", rotate: 14 }} />
 
         {/* Typography Section */}

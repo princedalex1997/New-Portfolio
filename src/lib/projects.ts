@@ -1,9 +1,9 @@
-import dash from "../assets/pro/dash.png"
-import erp from "../assets/pro/erp.png"
-import head from "../assets/pro/head.png"
-import chat from "../assets/pro/chat.png"
+import dash from "../assets/pro/dash.jpg"
+import erp from "../assets/pro/erp.jpg"
+import head from "../assets/pro/head.jpg"
+import chat from "../assets/pro/chat.jpg"
 import sch from "../assets/pro/sch.jpg"
-import buspark from "../assets/pro/buspark.png"
+import buspark from "../assets/pro/buspark.jpg"
 
 export type Project = {
   id: number;
@@ -12,6 +12,8 @@ export type Project = {
   tech: string[];
   tags: string[];
   img: string;
+  width: number;
+  height: number;
   url?: string;
   githubLink?: string;
 };
@@ -36,6 +38,8 @@ export const projects: Project[] = [
       "Transportation",
     ],
     img: buspark,
+    width: 1200,
+    height: 676,
     url: "https://buspark.in/",
   },
   {
@@ -59,6 +63,8 @@ export const projects: Project[] = [
       "#FrontendArchitecture",
     ],
     img: erp,
+    width: 1200,
+    height: 818,
     url: "https://israshoplingcart.vercel.app/",
     githubLink: "https://github.com/princedalex1997/Isra_ShoplingCart",
   },
@@ -84,6 +90,8 @@ export const projects: Project[] = [
       "#DataManagement",
     ],
     img: dash,
+    width: 1200,
+    height: 734,
     url: "https://inventory-dashboard-two.vercel.app/",
     githubLink: "https://github.com/princedalex1997/Inventory_Dashboard",
   },
@@ -107,6 +115,8 @@ export const projects: Project[] = [
       "#FrontendExperience",
     ],
     img: head,
+    width: 1200,
+    height: 765,
     githubLink: "https://github.com/princedalex1997/headphones",
   },
   {
@@ -131,6 +141,8 @@ export const projects: Project[] = [
       "#WorkflowManagement",
     ],
     img: sch,
+    width: 1168,
+    height: 784,
     githubLink: "https://github.com/princedalex1997/School_ERP",
   },
   {
@@ -156,6 +168,8 @@ export const projects: Project[] = [
       "#FullStack",
     ],
     img: chat,
+    width: 1200,
+    height: 681,
     githubLink: "https://github.com/princedalex1997/Chat-App-MERN-",
   },
 ];
