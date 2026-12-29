@@ -1,4 +1,4 @@
-export const RESUME_LINK = "https://drive.google.com/file/d/1R42-GfQFv15UFB854U65hEVySqryX3xZ/view?usp=sharing";
+export const RESUME_LINK = "https://drive.google.com/file/d/15V43tvdNFEBryhlDoUsd85HJW49p7h0t/view";
 
 export const CONTACT_EMAIL = "princedalex.dev@gmail.com";
 

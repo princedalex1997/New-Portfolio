@@ -43,6 +43,7 @@
   --color-muted: #94a3b8;
   --color-accent: #22d3ee;
   --color-accent-strong: #06b6d4;
+  --color-accent-bright: #67e8f9;
   /* Legacy alias kept for existing utilities such as border-primary/30 */
   --color-primary: #22d3ee;
 
@@ -50,7 +51,7 @@
   --font-display: "Krona One", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --text-hero: clamp(2.5rem, 7vw, 5.5rem);
+  --text-hero: clamp(2.4rem, 4.2vw + 0.9rem, 4.55rem);
   --text-display: clamp(1.875rem, 4vw, 3.25rem);
 
   /* Spacing tokens */
@@ -60,12 +61,32 @@
 
 @layer base {
   html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: var(--color-line-strong) var(--color-background);
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Fixed navbar offset for native anchor jumps and reduced-motion fallback */
+  section[id],
+  footer[id],
+  main[id] {
+    scroll-margin-top: 5rem;
   }
 
   ::selection {
@@ -99,6 +120,28 @@
   background: #475569;
 }
 
+/* Lenis smooth-scroll integration (mirrors lenis/dist/lenis.css) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+html.scroll-locked {
+  overflow: hidden;
+}
+
 @layer components {
   .skip-link {
     @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-accent px-4 py-2 text-sm font-semibold text-slate-950 opacity-0;
@@ -108,32 +151,116 @@
   .skip-link:focus-visible {
     @apply translate-y-0 opacity-100;
   }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.3em] text-accent;
+  }
+
+  /* Buttons: GPU-friendly lift + color transitions, with tap feedback */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 px-5 py-3 text-sm font-medium transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out active:scale-[0.97];
+  }
+
+  .btn-primary {
+    @apply bg-accent font-semibold text-slate-950 hover:-translate-y-0.5 hover:bg-accent-bright;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 14px 36px -16px rgba(34, 211, 238, 0.55);
+  }
+
+  .btn-outline {
+    @apply border border-line bg-background text-foreground hover:-translate-y-0.5 hover:border-accent/70 hover:bg-accent/5 hover:text-accent;
+  }
+
+  .btn-ghost {
+    @apply border border-line text-muted hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent;
+  }
+
+  .btn-solid {
+    @apply bg-foreground font-semibold text-slate-950 hover:-translate-y-0.5 hover:bg-white;
+  }
+
+  .btn-solid:hover {
+    box-shadow: 0 14px 36px -18px rgba(241, 245, 249, 0.4);
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-60 hover:translate-y-0;
+  }
+
+  /* Desktop nav links: quiet hover underline, active state uses the sliding indicator */
+  .nav-link {
+    @apply relative block py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors duration-300 hover:text-foreground;
+  }
+
+  .nav-link[aria-current="location"] {
+    @apply text-foreground;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-accent);
+    opacity: 0.6;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link[aria-current="location"]::after {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  /* Inline links with a left-to-right underline sweep */
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Form fields */
+  .field {
+    @apply w-full border border-line bg-surface px-4 py-3 text-foreground transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-slate-600 hover:border-line-strong focus:border-accent focus:bg-background focus:outline-none focus:ring-2 focus:ring-accent/15;
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-red-400/70 hover:border-red-400 focus:border-red-400 focus:ring-red-400/15;
+  }
 }
 
-/* Hairline technical grid used behind the hero */
+/* Hairline technical grid used behind the hero and identity plate */
 .bg-grid {
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
-}
-
-/* One hero reveal moment (transform + opacity only) */
-@keyframes hero-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-reveal {
-  animation: hero-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--reveal-index, 0) * 90ms);
 }
 
 /* Tech cloud (CSS 3D, no WebGL) */
@@ -197,17 +324,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .hero-reveal {
-    animation: none;
   }
 
   .tech-cloud {
