@@ -1,8 +1,11 @@
 import { Download, Mail, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
+import { AnimatePresence, m, type Variants } from 'motion/react';
 import emailjs from '@emailjs/browser';
 import { CONTACT_EMAIL, RESUME_LINK, SOCIAL_LINKS } from '../lib/links';
+import { EASE_OUT, fadeUp, staggerContainer, VIEWPORT_ONCE } from '../lib/motion';
+import { Reveal } from './motion/Reveal';
 
 const emailjsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const emailjsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -26,6 +29,12 @@ const emptyForm: FormState = {
   name: "",
   email: "",
   message: "",
+};
+
+const errorVariants: Variants = {
+  hidden: { opacity: 0, y: -4 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_OUT } },
+  exit: { opacity: 0, y: -4, transition: { duration: 0.15, ease: EASE_OUT } },
 };
 
 function validateForm(form: FormState): FormErrors {
@@ -124,35 +133,47 @@ export default function Contact() {
     }
   };
 
-  const fieldClass = (hasError: boolean) =>
-    `w-full border bg-surface px-4 py-3 text-foreground placeholder:text-slate-600 transition-colors focus:border-accent ${
-      hasError ? "border-red-400" : "border-white/10"
-    }`;
-
   return (
     <footer id="contact" className="bg-surface/40 py-section">
       <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
         <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Contact</p>
-            <h2 className="mt-3 font-display text-display leading-tight text-foreground">
-              Let's build <br /><span className="text-accent">together.</span>
-            </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-              I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
-            </p>
-
-            <a
-              href={RESUME_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 border border-accent/50 px-5 py-3 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-accent hover:text-slate-950"
+          <m.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            variants={staggerContainer(0.09)}
+          >
+            <m.p variants={fadeUp(12, 0.5)} className="eyebrow">Contact</m.p>
+            <m.h2
+              variants={fadeUp(22)}
+              className="mt-3 font-display text-display leading-tight text-foreground"
             >
-              <Download size={18} aria-hidden="true" />
-              Download Resume
-            </a>
+              Let&apos;s build <br /><span className="text-accent">together.</span>
+            </m.h2>
+            <m.p variants={fadeUp(16)} className="mt-6 max-w-md text-base leading-relaxed text-muted">
+              I&apos;m currently looking for new opportunities. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
+            </m.p>
 
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6">
+            <m.div variants={fadeUp(16)} className="mt-8">
+              <a
+                href={RESUME_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline group border-accent/50"
+              >
+                <Download
+                  size={18}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 ease-out group-hover:translate-y-0.5"
+                />
+                Download Resume
+              </a>
+            </m.div>
+
+            <m.ul
+              variants={fadeUp(14)}
+              className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6"
+            >
               {SOCIAL_LINKS.map((link) => {
                 const isExternal = link.url.startsWith("http");
                 return (
@@ -160,17 +181,25 @@ export default function Contact() {
                     <a
                       href={link.url}
                       {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="text-sm text-muted transition-colors duration-200 hover:text-accent"
+                      className="link-underline text-sm text-muted transition-colors duration-200 hover:text-accent"
                     >
                       {link.name}
                     </a>
                   </li>
                 );
               })}
-            </ul>
-          </div>
+            </m.ul>
+          </m.div>
 
-          <form className="flex flex-col gap-5 border border-line bg-background p-6 sm:p-8" onSubmit={handleSubmitForm} noValidate>
+          <m.form
+            className="flex flex-col gap-5 border border-line bg-background p-6 sm:p-8"
+            onSubmit={handleSubmitForm}
+            noValidate
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.08 }}
+          >
             <div>
               <label htmlFor="contact-name" className="mb-2 block text-sm text-muted">Name</label>
               <input
@@ -182,11 +211,22 @@ export default function Contact() {
                 autoComplete="name"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "contact-name-error" : undefined}
-                className={fieldClass(Boolean(errors.name))}
+                className="field"
                 placeholder="Tony Stark" />
-              {errors.name && (
-                <p id="contact-name-error" className="mt-2 text-sm text-red-400">{errors.name}</p>
-              )}
+              <AnimatePresence initial={false}>
+                {errors.name && (
+                  <m.p
+                    id="contact-name-error"
+                    variants={errorVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="mt-2 text-sm text-red-400"
+                  >
+                    {errors.name}
+                  </m.p>
+                )}
+              </AnimatePresence>
             </div>
             <div>
               <label htmlFor="contact-email" className="mb-2 block text-sm text-muted">Email</label>
@@ -199,11 +239,22 @@ export default function Contact() {
                 autoComplete="email"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "contact-email-error" : undefined}
-                className={fieldClass(Boolean(errors.email))}
+                className="field"
                 placeholder="Tony3000@gmail.com" />
-              {errors.email && (
-                <p id="contact-email-error" className="mt-2 text-sm text-red-400">{errors.email}</p>
-              )}
+              <AnimatePresence initial={false}>
+                {errors.email && (
+                  <m.p
+                    id="contact-email-error"
+                    variants={errorVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="mt-2 text-sm text-red-400"
+                  >
+                    {errors.email}
+                  </m.p>
+                )}
+              </AnimatePresence>
             </div>
             <div>
               <label htmlFor="contact-message" className="mb-2 block text-sm text-muted">Message</label>
@@ -215,32 +266,59 @@ export default function Contact() {
                 rows={4}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "contact-message-error" : undefined}
-                className={`${fieldClass(Boolean(errors.message))} resize-none`}
+                className="field resize-none"
                 placeholder="Hai Prince...." />
-              {errors.message && (
-                <p id="contact-message-error" className="mt-2 text-sm text-red-400">{errors.message}</p>
-              )}
+              <AnimatePresence initial={false}>
+                {errors.message && (
+                  <m.p
+                    id="contact-message-error"
+                    variants={errorVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="mt-2 text-sm text-red-400"
+                  >
+                    {errors.message}
+                  </m.p>
+                )}
+              </AnimatePresence>
             </div>
 
-            <div aria-live="polite" role="status" className="min-h-6">
-              {status.state === "success" && (
-                <p className="flex items-start gap-2 text-sm text-emerald-400">
-                  <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>{status.message}</span>
-                </p>
-              )}
-              {status.state === "error" && (
-                <p className="flex items-start gap-2 text-sm text-red-400">
-                  <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>{status.message}</span>
-                </p>
-              )}
+            <div aria-live="polite" role="status" className="min-h-12">
+              <AnimatePresence mode="wait" initial={false}>
+                {status.state === "success" && (
+                  <m.p
+                    key="success"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.3, ease: EASE_OUT }}
+                    className="flex items-start gap-2 border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-2.5 text-sm text-emerald-300"
+                  >
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+                    <span>{status.message}</span>
+                  </m.p>
+                )}
+                {status.state === "error" && (
+                  <m.p
+                    key="error"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.3, ease: EASE_OUT }}
+                    className="flex items-start gap-2 border border-red-400/25 bg-red-400/[0.06] px-3 py-2.5 text-sm text-red-300"
+                  >
+                    <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+                    <span>{status.message}</span>
+                  </m.p>
+                )}
+              </AnimatePresence>
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center justify-center gap-2 bg-foreground py-4 font-semibold text-slate-950 transition-transform duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn btn-solid group w-full py-4"
             >
               {isSubmitting ? (
                 <>
@@ -248,20 +326,43 @@ export default function Contact() {
                 </>
               ) : (
                 <>
-                  <Mail size={18} aria-hidden="true" /> Send Message
+                  <Mail
+                    size={18}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
+                  />
+                  Send Message
                 </>
               )}
             </button>
-          </form>
+          </m.form>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <Reveal
+          y={14}
+          duration={0.55}
+          className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between"
+        >
           <p>© {new Date().getFullYear()} Prince D Alex. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            <a href="https://github.com/princedalex1997" target="_blank" rel="noopener noreferrer" className="transition-colors duration-200 hover:text-accent">GitHub</a>
-            <a href="https://www.linkedin.com/in/prince-d-alex/" target="_blank" rel="noopener noreferrer" className="transition-colors duration-200 hover:text-accent">LinkedIn</a>
+            <a
+              href="https://github.com/princedalex1997"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline transition-colors duration-200 hover:text-accent"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/prince-d-alex/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline transition-colors duration-200 hover:text-accent"
+            >
+              LinkedIn
+            </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

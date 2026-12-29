@@ -11,6 +11,9 @@ import EX from "../assets/ic/express.webp"
 import MY from "../assets/ic/mysql-icon.png"
 import MG from "../assets/ic/mongodb-icon.png"
 import PY from "../assets/ic/python-programming-language-icon.png"
+import { SectionHeading } from "./SectionHeading";
+import { Reveal } from "./motion/Reveal";
+import { Stagger, StaggerItem } from "./motion/Stagger";
 
 type Tech = {
   name: string;
@@ -50,43 +53,64 @@ const Skills = () => {
   return (
     <section id="skills" className="border-b border-line bg-surface/40 py-section">
       <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
-        <header>
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Skills</p>
-          <h2 className="mt-3 font-display text-display text-foreground">
-            Architecture & Tools
-          </h2>
-        </header>
+        <SectionHeading eyebrow="Skills" title="Architecture & Tools" />
 
         <div className="mt-14 space-y-14">
           {groups.map((group) => (
-            <section key={group.title} className="grid gap-6 border-t border-line pt-6 md:grid-cols-[180px_1fr]">
-              <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-muted">
+            <section
+              key={group.title}
+              aria-label={`${group.title} skills`}
+              className="grid gap-6 border-t border-line pt-6 md:grid-cols-[180px_1fr]"
+            >
+              <Reveal
+                as="h3"
+                y={12}
+                duration={0.5}
+                className="font-mono text-sm uppercase tracking-[0.2em] text-muted"
+              >
                 {group.title}
-              </h3>
-              <ul className="grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+              </Reveal>
+
+              <Stagger
+                as="ul"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+                stagger={0.05}
+                amount={0.1}
+              >
                 {group.items.map((tech) => (
-                  <li
+                  <StaggerItem
                     key={tech.name}
-                    className="flex items-center gap-3 bg-background p-4 transition-colors duration-200 hover:bg-surface-raised"
+                    as="li"
+                    y={16}
+                    duration={0.55}
+                    className="relative h-full"
                   >
-                    <img
-                      src={tech.logo}
-                      width={32}
-                      height={32}
-                      loading="lazy"
-                      decoding="async"
-                      alt={`${tech.name} logo`}
-                      className="h-8 w-8 shrink-0 object-contain"
-                    />
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">{tech.name}</p>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
-                        Skill Level: {tech.skillLevel}
-                      </p>
+                    <div className="skill-card group relative flex h-full items-center gap-3 border border-line bg-background p-4 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-accent/45 hover:bg-surface-raised hover:shadow-[0_20px_44px_-28px_rgba(34,211,238,0.5)]">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover:scale-x-100"
+                      />
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-line bg-surface/60 transition-[border-color,background-color] duration-300 ease-out group-hover:border-accent/40 group-hover:bg-background">
+                        <img
+                          src={tech.logo}
+                          width={24}
+                          height={24}
+                          loading="lazy"
+                          decoding="async"
+                          alt={`${tech.name} logo`}
+                          className="h-6 w-6 object-contain transition-transform duration-300 ease-out group-hover:scale-110"
+                        />
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">{tech.name}</p>
+                        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-widest text-muted">
+                          Skill Level: {tech.skillLevel}
+                        </p>
+                      </div>
                     </div>
-                  </li>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </Stagger>
             </section>
           ))}
         </div>
